@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Daftar Mahasiswa</h2>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>No</th>
+            <th>NIM</th>
+            <th>Nama Mahasiswa</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in mahasiswa %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ m.nim }}</td>
+            <td>{{ m.nama }}</td>
+            <td>
+                {% if m.status == 'Aktif' %}
+                    <span class="badge bg-success">{{ m.status }}</span>
+                {% elif m.status == 'Cuti' %}
+                    <span class="badge bg-warning text-dark">{{ m.status }}</span>
+                {% elif m.status == 'Lulus' %}
+                    <span class="badge bg-primary">{{ m.status }}</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ m.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Daftar Dosen Pengajar</h2>
+
+<div class="row">
+    {% for d in dosen %}
+    <div class="col-md-4 mb-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-primary">{{ d.nama }}</h5>
+                <p class="card-text"><strong>Bidang Keahlian:</strong> <br> {{ d.bidang }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
